@@ -1,24 +1,90 @@
 /* ═══════════════════════════════════════════════════════════════════
-   FOREST & CREAM · gryg.dev Palette
-   Clean forest-obsidian dark & warm-cream light theme for Obsidian.
-   Zero visual clutter, zero blur-clipping, crisp UI/UX.
+   FOREST AND CREAM · gryg.dev Palette
+   Calm forest-obsidian dark & warm-cream light theme for Obsidian.
+   Zero visual clutter, crisp typography, Style Settings support.
    ═══════════════════════════════════════════════════════════════════ */
 
+/* @settings
+name: Forest and Cream
+id: forest-and-cream
+settings:
+  - id: fc-accent
+    title: Accent color
+    description: Choose the primary accent hue for links, active tabs, and highlights.
+    type: class-select
+    allowEmpty: false
+    default: fc-accent-brass
+    options:
+      - label: Antique Brass (Default)
+        value: fc-accent-brass
+      - label: Sage Pine
+        value: fc-accent-sage
+      - label: Warm Terracotta
+        value: fc-accent-terracotta
+      - label: Archival Gold
+        value: fc-accent-gold
+  - id: fc-font-style
+    title: Body font style
+    description: Switch between clean sans-serif and editorial serif (gryg.dev style).
+    type: class-select
+    allowEmpty: false
+    default: fc-font-sans
+    options:
+      - label: Sans-serif (Fira Sans / System)
+        value: fc-font-sans
+      - label: Editorial Serif (Newsreader / Georgia)
+        value: fc-font-serif
+  - id: fc-full-width
+    title: Full-width notes
+    description: Expand note content to fill the entire pane width (overrides readable line length).
+    type: class-toggle
+    default: false
+  - id: fc-colorful-headings
+    title: Colorful headings
+    description: Tint H2 and H3 headings with accent and sage colors.
+    type: class-toggle
+    default: true
+  - id: fc-active-line
+    title: Active line highlight
+    description: Subtly highlight the current line in the editor.
+    type: class-toggle
+    default: true
+  - id: fc-compact-status
+    title: Compact floating status bar
+    description: Display the status bar as a minimal floating pill in the bottom-right corner.
+    type: class-toggle
+    default: false
+  - id: fc-focus-dim
+    title: Dim inactive panes
+    description: Slightly fade unfocused split panes to keep attention on the active note.
+    type: class-toggle
+    default: false
+*/
+
 :root {
-  --geode-font-body: "Fira Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --geode-font-heading: "Fira Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --geode-font-code: "Noto Sans Mono", monospace;
-  --font-interface-theme: "Fira Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-text-theme: "Fira Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-monospace-theme: "Noto Sans Mono", monospace;
+  --geode-font-sans: "Fira Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --geode-font-serif: "Newsreader", "Source Serif 4", Georgia, Cambria, serif;
+  --geode-font-body: var(--geode-font-sans);
+  --geode-font-heading: var(--geode-font-sans);
+  --geode-font-code: "IBM Plex Mono", "Noto Sans Mono", ui-monospace, monospace;
+
+  --font-interface-theme: var(--geode-font-sans);
+  --font-text-theme: var(--geode-font-body);
+  --font-monospace-theme: var(--geode-font-code);
 
   --geode-radius-sm: 6px;
   --geode-radius-md: 10px;
   --geode-radius-lg: 14px;
-  --geode-transition: 0.16s ease;
+  --geode-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --geode-transition: 0.16s var(--geode-ease);
 }
 
-/* ── DARK MODE (gryg.dev) ─────────────────────────────────────────── */
+body.fc-font-serif {
+  --geode-font-body: var(--geode-font-serif);
+  --font-text-theme: var(--geode-font-serif);
+}
+
+/* ── DARK MODE (Deep Forest & Brass) ──────────────────────────────── */
 .theme-dark {
   color-scheme: dark;
   --geode-background: #0B120E;
@@ -61,11 +127,29 @@
   --geode-graph-line: #344E3E;
   --geode-text-on-accent: #0B120E;
 
+  /* Harmonized semantic colors */
+  --color-red-rgb: 184, 92, 79;
+  --color-orange-rgb: 204, 134, 80;
+  --color-yellow-rgb: 201, 162, 91;
+  --color-green-rgb: 95, 163, 130;
+  --color-cyan-rgb: 125, 174, 163;
+  --color-blue-rgb: 112, 154, 176;
+  --color-purple-rgb: 158, 138, 178;
+  --color-pink-rgb: 186, 122, 138;
+  --color-red: #B85C4F;
+  --color-orange: #CC8650;
+  --color-yellow: #C9A25B;
+  --color-green: #5FA382;
+  --color-cyan: #7DAEA3;
+  --color-blue: #709AB0;
+  --color-purple: #9E8AB2;
+  --color-pink: #BA7A8A;
+
   --geode-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23C9A25B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   --geode-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B120E' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 7'/%3E%3C/svg%3E");
 }
 
-/* ── LIGHT MODE (gryg.dev) ────────────────────────────────────────── */
+/* ── LIGHT MODE (Warm Cream & Pine) ───────────────────────────────── */
 .theme-light {
   color-scheme: only light;
   --geode-background: #FAF8F4;
@@ -83,7 +167,7 @@
   --geode-accent-soft: rgba(31, 81, 57, 0.08);
   --geode-accent-seam: rgba(31, 81, 57, 0.35);
 
-  --geode-sage: #1F5139;
+  --geode-sage: #2B6B4D;
   --geode-mint: #525E56;
   --geode-text: #131B16;
   --geode-text-bright: #0B120E;
@@ -108,8 +192,58 @@
   --geode-graph-line: #B8C2BA;
   --geode-text-on-accent: #FAF8F4;
 
+  /* Harmonized semantic colors */
+  --color-red-rgb: 158, 59, 51;
+  --color-orange-rgb: 168, 96, 44;
+  --color-yellow-rgb: 156, 120, 53;
+  --color-green-rgb: 31, 81, 57;
+  --color-cyan-rgb: 43, 94, 111;
+  --color-blue-rgb: 47, 88, 122;
+  --color-purple-rgb: 102, 78, 128;
+  --color-pink-rgb: 145, 72, 92;
+  --color-red: #9E3B33;
+  --color-orange: #A8602C;
+  --color-yellow: #9C7835;
+  --color-green: #1F5139;
+  --color-cyan: #2B5E6F;
+  --color-blue: #2F587A;
+  --color-purple: #664E80;
+  --color-pink: #91485C;
+
   --geode-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231F5139' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   --geode-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FAF8F4' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12l5 5L20 7'/%3E%3C/svg%3E");
+}
+
+/* ── ACCENT VARIANTS (Style Settings) ─────────────────────────────── */
+body.fc-accent-sage.theme-dark {
+  --geode-accent: #5FA382;
+  --geode-accent-bright: #7BC09E;
+  --geode-accent-soft: rgba(95, 163, 130, 0.14);
+  --geode-accent-seam: rgba(95, 163, 130, 0.38);
+  --geode-tint-hover: rgba(95, 163, 130, 0.08);
+  --geode-tint-active: rgba(95, 163, 130, 0.16);
+  --geode-selection: rgba(95, 163, 130, 0.24);
+}
+body.fc-accent-terracotta.theme-dark {
+  --geode-accent: #C86D60;
+  --geode-accent-bright: #DC897D;
+  --geode-accent-soft: rgba(200, 109, 96, 0.14);
+  --geode-accent-seam: rgba(200, 109, 96, 0.38);
+  --geode-tint-hover: rgba(200, 109, 96, 0.08);
+  --geode-tint-active: rgba(200, 109, 96, 0.16);
+  --geode-selection: rgba(200, 109, 96, 0.24);
+}
+body.fc-accent-terracotta.theme-light {
+  --geode-accent: #9E3B33;
+  --geode-accent-bright: #7F2B24;
+  --geode-accent-soft: rgba(158, 59, 51, 0.10);
+  --geode-accent-seam: rgba(158, 59, 51, 0.35);
+}
+body.fc-accent-gold.theme-light {
+  --geode-accent: #8C6823;
+  --geode-accent-bright: #705218;
+  --geode-accent-soft: rgba(140, 104, 35, 0.10);
+  --geode-accent-seam: rgba(140, 104, 35, 0.35);
 }
 
 /* ── OBSIDIAN CORE TOKENS ─────────────────────────────────────────── */
@@ -182,6 +316,7 @@
   --code-tag: var(--geode-accent);
   --code-punctuation: var(--geode-text-muted);
 
+  --file-line-width: 46rem;
   --inline-title-font: var(--geode-font-heading);
   --inline-title-line-height: 1.25;
   --inline-title-margin-bottom: 0.6em;
@@ -266,6 +401,11 @@ body {
   background: var(--geode-accent);
 }
 
+body.fc-focus-dim .mod-root .workspace-leaf:not(.mod-active) .view-content {
+  opacity: 0.78;
+  transition: opacity var(--geode-transition);
+}
+
 .workspace-tab-header-container {
   background-color: var(--geode-background-secondary);
   border-bottom: 1px solid var(--geode-border);
@@ -340,7 +480,18 @@ body {
   color: var(--geode-accent);
 }
 
-/* ── EXPLORER, BOOKMARKS & TREES (stable, no layout shift) ─────────── */
+body.fc-compact-status .status-bar {
+  position: fixed;
+  right: 14px;
+  bottom: 10px;
+  border: 1px solid var(--geode-border-light);
+  border-radius: 999px;
+  padding: 3px 12px;
+  box-shadow: 0 6px 20px var(--geode-shadow);
+  min-height: 26px;
+}
+
+/* ── EXPLORER, BOOKMARKS & TREES ──────────────────────────────────── */
 .nav-folder-title,
 .nav-file-title {
   color: var(--geode-text);
@@ -397,18 +548,13 @@ body {
   border-radius: 3px;
 }
 
-/* ── EDITOR & READING VIEW (no blur clipping, proper breathing room) ─ */
+/* ── EDITOR & READING VIEW ────────────────────────────────────────── */
 .markdown-preview-view,
 .markdown-source-view {
   font-family: var(--geode-font-body);
   font-size: 16.5px;
   line-height: 1.7;
   background-color: var(--geode-background);
-}
-
-.markdown-preview-view,
-.markdown-source-view.mod-cm6 {
-  --file-line-width: 100%;
 }
 
 .markdown-source-view.mod-cm6 .cm-editor,
@@ -422,20 +568,31 @@ body {
 }
 
 .markdown-source-view.mod-cm6 .cm-sizer,
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer,
-.markdown-source-view.mod-cm6.is-readable-line-width .cm-contentContainer {
-  max-width: 100%;
-  width: 100%;
-  margin: 0;
+.markdown-preview-view .markdown-preview-sizer {
   padding: 28px clamp(24px, 5vw, 72px) 64px;
 }
 
-.markdown-preview-view .markdown-preview-sizer,
-.markdown-preview-view.is-readable-line-width .markdown-preview-sizer {
+/* Opt-in full-width via Style Settings or cssclasses: [wide] / [full-width] */
+body.fc-full-width .markdown-preview-view,
+body.fc-full-width .markdown-source-view.mod-cm6,
+.wide,
+.full-width {
+  --file-line-width: 100%;
+}
+
+body.fc-full-width .markdown-source-view.mod-cm6 .cm-sizer,
+body.fc-full-width .markdown-source-view.mod-cm6.is-readable-line-width .cm-sizer,
+body.fc-full-width .markdown-source-view.mod-cm6.is-readable-line-width .cm-contentContainer,
+body.fc-full-width .markdown-preview-view .markdown-preview-sizer,
+body.fc-full-width .markdown-preview-view.is-readable-line-width .markdown-preview-sizer,
+.wide .markdown-preview-sizer,
+.full-width .markdown-preview-sizer {
   max-width: 100%;
   width: 100%;
-  margin: 0;
-  padding: 28px clamp(24px, 5vw, 72px) 64px;
+}
+
+.no-inline-title .inline-title {
+  display: none;
 }
 
 .markdown-embed .markdown-preview-view .markdown-preview-sizer,
@@ -466,7 +623,7 @@ body {
   caret-color: var(--geode-accent-bright);
 }
 
-.cm-editor .cm-activeLine {
+body:not(.fc-active-line-off) .cm-editor .cm-activeLine {
   background: var(--geode-active-line);
 }
 
@@ -497,8 +654,10 @@ body {
 }
 
 .cm-header-1 { color: var(--geode-text-bright); }
-.cm-header-2 { color: var(--geode-accent); }
-.cm-header-3 { color: var(--geode-sage); }
+body.fc-colorful-headings .cm-header-2,
+body:not(.fc-colorful-headings-off) .cm-header-2 { color: var(--geode-accent); }
+body.fc-colorful-headings .cm-header-3,
+body:not(.fc-colorful-headings-off) .cm-header-3 { color: var(--geode-sage); }
 .cm-formatting-header { color: var(--geode-accent); }
 .cm-hmd-internal-link,
 .cm-link { color: var(--geode-accent); }
@@ -542,12 +701,14 @@ body {
   border-bottom: 1px solid var(--geode-border);
 }
 
-.markdown-preview-view h2 {
+body.fc-colorful-headings .markdown-preview-view h2,
+body:not(.fc-colorful-headings-off) .markdown-preview-view h2 {
   font-size: 1.55em;
   color: var(--geode-accent);
 }
 
-.markdown-preview-view h3 {
+body.fc-colorful-headings .markdown-preview-view h3,
+body:not(.fc-colorful-headings-off) .markdown-preview-view h3 {
   font-size: 1.25em;
   color: var(--geode-sage);
 }
@@ -686,7 +847,19 @@ pre code {
   color: inherit;
 }
 
-/* ── TABLES, DATAVIEW & BASES (no overflow:hidden cropping) ───────── */
+.markdown-rendered button.copy-code-button {
+  background: var(--geode-surface-2);
+  border: 1px solid var(--geode-border-light);
+  color: var(--geode-text-muted);
+  border-radius: var(--geode-radius-sm);
+}
+
+.markdown-rendered button.copy-code-button:hover {
+  color: var(--geode-accent);
+  border-color: var(--geode-accent);
+}
+
+/* ── TABLES, DATAVIEW & BASES ─────────────────────────────────────── */
 .markdown-preview-view table,
 .table-view-table,
 .dataview.table-view-table,
@@ -765,6 +938,12 @@ pre code {
   border: 1px solid var(--geode-border);
   border-radius: var(--geode-radius-md);
   padding: 14px;
+}
+
+.bases-toolbar,
+.bases-view .bases-toolbar {
+  background-color: var(--geode-background-secondary);
+  border-bottom: 1px solid var(--geode-border);
 }
 
 /* ── CALLOUTS ─────────────────────────────────────────────────────── */
@@ -875,9 +1054,10 @@ pre code {
   overflow: visible;
 }
 
-/* ── GRAPH VIEW (gryg.dev tree colors) ────────────────────────────── */
+/* ── GRAPH, CANVAS, MERMAID, KANBAN, CALENDAR ─────────────────────── */
 .workspace-leaf-content[data-type="graph"] .view-content,
-.workspace-leaf-content[data-type="localgraph"] .view-content {
+.workspace-leaf-content[data-type="localgraph"] .view-content,
+.canvas-wrapper {
   background-color: var(--geode-background);
 }
 
@@ -907,7 +1087,64 @@ pre code {
   color: var(--geode-accent);
 }
 
-/* ── MODALS, MENUS, NOTICES, PALETTE (scrollable, never cropped) ──── */
+.canvas-node {
+  background: var(--geode-canvas-node);
+  border: 1px solid var(--geode-border-light);
+  border-radius: var(--geode-radius-md);
+  box-shadow: 0 8px 24px var(--geode-shadow);
+}
+
+.canvas-node:hover {
+  border-color: var(--geode-accent);
+}
+
+.canvas-menu {
+  background: var(--geode-panel-solid);
+  border: 1px solid var(--geode-border-light);
+  border-radius: var(--geode-radius-md);
+}
+
+.mermaid {
+  background: var(--geode-background-secondary);
+  border: 1px solid var(--geode-border);
+  border-radius: var(--geode-radius-md);
+  padding: 16px;
+}
+
+.calendar {
+  background: var(--geode-panel-solid);
+  border: 1px solid var(--geode-border);
+  border-radius: var(--geode-radius-md);
+}
+
+.calendar .today {
+  background: var(--geode-accent);
+  color: var(--geode-text-on-accent);
+  border-radius: 50%;
+}
+
+.kanban-plugin__lane {
+  background: var(--geode-background-secondary);
+  border: 1px solid var(--geode-border);
+  border-radius: var(--geode-radius-md);
+}
+
+.kanban-plugin__lane-header {
+  color: var(--geode-accent);
+  font-weight: 700;
+}
+
+.kanban-plugin__item {
+  background: var(--geode-background);
+  border: 1px solid var(--geode-border);
+  border-radius: var(--geode-radius-sm);
+}
+
+.kanban-plugin__item:hover {
+  border-color: var(--geode-accent);
+}
+
+/* ── MODALS, MENUS, NOTICES, PALETTE ──────────────────────────────── */
 .modal-container {
   background: var(--geode-scrim);
 }
@@ -1097,7 +1334,7 @@ kbd,
   border-color: var(--geode-accent-seam);
 }
 
-/* ── BUTTONS & FORM CONTROLS (clean sizing, no icon-button clutter) ─ */
+/* ── BUTTONS & FORM CONTROLS ──────────────────────────────────────── */
 button:not(.clickable-icon):not(.view-action):not(.modal-close-button):not(.search-input-clear-button):not(.workspace-tab-header-close-button):not(.multi-select-pill-remove-button) {
   display: inline-flex;
   align-items: center;
@@ -1208,7 +1445,12 @@ select:focus,
 }
 ::-webkit-scrollbar-corner { background: transparent; }
 
-/* ── MOBILE ───────────────────────────────────────────────────────── */
+/* ── MOBILE & PDF ─────────────────────────────────────────────────── */
+.pdf-toolbar {
+  background: var(--geode-background-secondary);
+  border-bottom: 1px solid var(--geode-border);
+}
+
 .workspace-drawer-header {
   background: transparent;
   border-bottom: 1px solid var(--geode-border);
