@@ -77,3 +77,10 @@ Add any of these to a note's frontmatter `cssclasses`:
 1. Download `manifest.json` and `theme.css` from the [latest release](https://github.com/gryg/obsidian-forest-cream/releases/latest).
 2. Place them in `<YourVault>/.obsidian/themes/Forest and Cream/`.
 3. Select **Forest and Cream** under **Settings -> Appearance -> Themes**.
+
+## Publishing a Release
+
+Update the version in `manifest.json`, commit the change, and push a tag with
+the same version (for example, `1.2.0`). The release workflow checks that the
+tag matches the manifest, then publishes a GitHub Release with `manifest.json`
+and `theme.css` attached as assets.
